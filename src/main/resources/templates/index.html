@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>ようこそ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <p class="display-3 mb-4" th:text="${Indextitle}"></p>
+    <div class="row" th:if="${articles != null and !articles.empty}">
+        <div th:each="article : ${articles}">
+            <div class="col">
+                <div class="card">
+                    <h5 class="card-title" th:text="${article.title}">タイトル</h5>
+                    <div>
+                        <a th:href="@{/ViewDescription/{id}(id=${article.id})}" class="card-link">詳細</a>
+                        <span class="text-muted" th:text="${#dates.format(article.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:unless="${articles != null and !articles.empty}">
+        <p>記事はありません。</p>
+    </div>
+</section>
+</body>
+</html>
